@@ -26,6 +26,9 @@ export * from "./interfaces/organization.dtos.interface";
 export * from "./interfaces/organization.entity.interface";
 export * from "./interfaces/organization.response.interface";
 
+export * from "./interfaces/rate.dto.interface";
+export * from "./interfaces/rate.entity.interface";
+
 export * from "./enums/user.role.enum";
 
 export * from "./enums/billing-line-item-status.enum";
