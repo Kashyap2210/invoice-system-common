@@ -13,7 +13,7 @@
   "license": "ISC",
   "author": "Kashyap Solanki",
   "type": "commonjs",
-  "main": "index.js",
+  "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
     "dist"
