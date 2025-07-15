@@ -1,5 +1,3 @@
-export * from "./interfaces/user.dto.interface";
-export * from "./interfaces/user.entity.interface";
 export * from "./interfaces/login.dto.interface";
 export * from "./interfaces/login.response.interface";
 
@@ -26,6 +24,9 @@ export * from "./interfaces/organization.response.interface";
 
 export * from "./interfaces/rate.dto.interface";
 export * from "./interfaces/rate.entity.interface";
+
+export * from "./interfaces/user.dto.interface";
+export * from "./interfaces/user.entity.interface";
 
 export * from "./enums/user.role.enum";
 
