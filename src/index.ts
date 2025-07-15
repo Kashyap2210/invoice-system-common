@@ -22,6 +22,10 @@ export * from "./interfaces/category.entity.interface";
 export * from "./interfaces/inventory.dto.interface";
 export * from "./interfaces/inventory.entity.interface";
 
+export * from "./interfaces/organization.dtos.interface";
+export * from "./interfaces/organization.entity.interface";
+export * from "./interfaces/organization.response.interface";
+
 export * from "./enums/user.role.enum";
 
 export * from "./enums/billing-line-item-status.enum";
@@ -32,3 +36,6 @@ export * from "./enums/tenure.enum";
 
 export * from "./enums/template.enum";
 export * from "./enums/currency.enum";
+
+export * from "./enums/organization.action.enum";
+export * from "./enums/organization.status.enum";
