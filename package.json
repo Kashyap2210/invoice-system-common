@@ -1,0 +1,24 @@
+{
+  "name": "invoice-system-common",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Kashyap2210/invoice-system-common#readme",
+  "bugs": {
+    "url": "https://github.com/Kashyap2210/invoice-system-common/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kashyap2210/invoice-system-common.git"
+  },
+  "license": "ISC",
+  "author": "Kashyap Solanki",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
