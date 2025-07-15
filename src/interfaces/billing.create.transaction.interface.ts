@@ -1,0 +1,1 @@
+export const ipsum = "lorem";
