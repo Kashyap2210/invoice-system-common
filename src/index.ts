@@ -17,6 +17,11 @@ export * from "./interfaces/invoice-sequence.entity.interface";
 export * from "./interfaces/client.dto.interface";
 export * from "./interfaces/client.entity.interface";
 
+export * from "./interfaces/category.dto.interface";
+export * from "./interfaces/category.entity.interface";
+export * from "./interfaces/inventory.dto.interface";
+export * from "./interfaces/inventory.entity.interface";
+
 export * from "./enums/user.role.enum";
 
 export * from "./enums/billing-line-item-status.enum";
@@ -24,3 +29,6 @@ export * from "./enums/billing-line-items-action.enum";
 export * from "./enums/billing.action.enum";
 export * from "./enums/billing.status.enum";
 export * from "./enums/tenure.enum";
+
+export * from "./enums/template.enum";
+export * from "./enums/currency.enum";
