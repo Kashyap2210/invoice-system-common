@@ -1,6 +1,6 @@
-import { IAuditColumnEntity } from '@src/helpers/interfaces/audit-column.entity.interface';
-import { BillingStatusEnum } from '../enums/billing.status.enum';
-import { BillingRateTenureEnum } from '../enums/tenure.enum';
+import { BillingStatusEnum } from "../enums/billing.status.enum";
+import { BillingRateTenureEnum } from "../enums/tenure.enum";
+import { IAuditColumnEntity } from "../helpers/audit-column.entity.interface";
 
 export interface IBillingEntity extends IAuditColumnEntity {
   id: number;

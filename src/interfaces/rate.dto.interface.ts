@@ -1,8 +1,4 @@
-import {
-  IEntityCreateDto,
-  IEntityFilterData,
-  IEntityUpdateDto,
-} from '@src/helpers/generics';
+import { IEntityCreateDto, IEntityFilterData, IEntityUpdateDto } from '../helpers/generics';
 import { IRateEntity } from './rate.entity.interface';
 
 export interface IRateCreateDto extends IEntityCreateDto<IRateEntity> {}

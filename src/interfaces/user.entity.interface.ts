@@ -1,5 +1,5 @@
-import { IAuditColumnEntity } from '@src/helpers/interfaces/audit-column.entity.interface';
-import { UserRolesEnum } from '../enum/user.role.enum';
+import { UserRolesEnum } from "../enums/user.role.enum";
+import { IAuditColumnEntity } from "../helpers/audit-column.entity.interface";
 
 export interface IUserEntity extends IAuditColumnEntity {
   id: number;

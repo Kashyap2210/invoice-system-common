@@ -1,4 +1,4 @@
-import { IAuditColumnEntity } from './interfaces/audit-column.entity.interface';
+import { IAuditColumnEntity } from "./audit-column.entity.interface";
 
 export type IEntityFilterData<T> = { [K in keyof T]?: T[K][] };
 

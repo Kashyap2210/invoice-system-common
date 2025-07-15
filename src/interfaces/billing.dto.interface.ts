@@ -1,9 +1,5 @@
-import {
-  IEntityCreateDto,
-  IEntityFilterData,
-  IEntityUpdateDto,
-} from '@src/helpers/generics';
-import { IBillingEntity } from './billing.entity.interface';
+import { IEntityCreateDto, IEntityFilterData, IEntityUpdateDto } from "../helpers/generics";
+import { IBillingEntity } from "./billing.entity.interface";
 
 export type IBillingCreateDtoExclude = 'status' | 'netBillingAmount';
 

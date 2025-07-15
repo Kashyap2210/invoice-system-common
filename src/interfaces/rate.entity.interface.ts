@@ -1,5 +1,5 @@
-import { CurrencyEnum } from '@src/enums/currency.enum';
-import { IAuditColumnEntity } from '@src/helpers/interfaces/audit-column.entity.interface';
+import { CurrencyEnum } from "../enums/currency.enum";
+import { IAuditColumnEntity } from "../helpers/audit-column.entity.interface";
 
 export interface IRateEntity extends IAuditColumnEntity {
   id: number;

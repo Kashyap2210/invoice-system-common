@@ -1,8 +1,4 @@
-import {
-  IEntityCreateDto,
-  IEntityFilterData,
-  IEntityUpdateDto,
-} from '@src/helpers/generics';
+import { IEntityCreateDto, IEntityFilterData, IEntityUpdateDto } from '../helpers/generics';
 import { ICategoryEntity } from './category.entity.interface';
 
 export type ICategoryCreateDtoExclude = 'organizationId';

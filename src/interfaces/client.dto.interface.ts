@@ -1,8 +1,4 @@
-import {
-  IEntityCreateDto,
-  IEntityFilterData,
-  IEntityUpdateDto,
-} from '@src/helpers/generics';
+import { IEntityCreateDto, IEntityFilterData, IEntityUpdateDto } from '../helpers/generics';
 import { IClientEntity } from './client.entity.interface';
 
 export interface IClientCreateDto extends IEntityCreateDto<IClientEntity> {}

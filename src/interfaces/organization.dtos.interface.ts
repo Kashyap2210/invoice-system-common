@@ -1,6 +1,6 @@
-import { IEntityFilterData } from '@src/helpers/generics';
 import { IOrganizationEntity } from './organization.entity.interface';
 import { OrganizationActionEnum } from '../enums/organization.action.enum';
+import { IEntityFilterData } from '../helpers/generics';
 
 export interface IOrganizationCreateDto extends Partial<IOrganizationEntity> {}
 

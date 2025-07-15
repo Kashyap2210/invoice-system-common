@@ -1,6 +1,6 @@
-import { TemplateNameEnum } from '@src/document/enums/template.enum';
-import { IAuditColumnEntity } from '@src/helpers/interfaces/audit-column.entity.interface';
 import { OrganizationStatusEnum } from '../enums/organization.status.enum';
+import { TemplateNameEnum } from '../enums/template.enum';
+import { IAuditColumnEntity } from '../helpers/audit-column.entity.interface';
 
 export interface IOrganizationEntity extends IAuditColumnEntity {
   id: number;

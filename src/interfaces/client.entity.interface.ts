@@ -1,4 +1,4 @@
-import { IAuditColumnEntity } from '@src/helpers/interfaces/audit-column.entity.interface';
+import { IAuditColumnEntity } from "../helpers/audit-column.entity.interface";
 
 export interface IClientEntity extends IAuditColumnEntity {
   id: number;
