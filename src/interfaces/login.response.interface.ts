@@ -1,11 +1,6 @@
 import { IUserEntity } from "./user.entity.interface";
 
-export type IUserEntityExclude = 'password';
-
-export interface IUserEntityExcludeDetails
-  extends Omit<IUserEntity, IUserEntityExclude> {}
-
 export interface ILoginResponse {
-  currentUser: IUserEntityExcludeDetails;
+  currentUser: IUserEntity;
   accessToken: string;
 }
