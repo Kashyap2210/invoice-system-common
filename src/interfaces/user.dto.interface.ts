@@ -1,7 +1,14 @@
-import { IEntityCreateDto, IEntityFilterData, IEntityUpdateDto } from '../helpers/generics';
-import { IUserEntity } from './user.entity.interface';
+import {
+  IEntityCreateDto,
+  IEntityFilterData,
+  IEntityUpdateDto,
+} from "../helpers/generics";
+import { IUserEntity } from "./user.entity.interface";
 
-export interface IUserCreateDto extends IEntityCreateDto<IUserEntity> {}
+export type IUserCreateDtoExclude = "organizationId";
+
+export interface IUserCreateDto
+  extends Omit<IEntityCreateDto<IUserEntity>, IUserCreateDtoExclude> {}
 
 export interface IUserUpdateDto extends IEntityUpdateDto<IUserEntity> {}
 
