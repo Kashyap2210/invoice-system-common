@@ -17,5 +17,6 @@ export interface IBillingEntity extends IAuditColumnEntity {
   status: BillingStatusEnum;
   netBillingAmount: number;
   accountNumber?: string;
+  ifscCode?: string;
   gstNumber?: string;
 }
