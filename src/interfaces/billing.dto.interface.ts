@@ -4,7 +4,10 @@ import {
   IEntityFilterData,
   IEntityUpdateDto,
 } from "../helpers/generics";
-import { IBillingLineItemCreateDto } from "./billing-line-item.dto.interface";
+import {
+  IBillingLineItemCreateDto,
+  IBillingLineItemUpdateDto,
+} from "./billing-line-item.dto.interface";
 import { IBillingEntity } from "./billing.entity.interface";
 
 export type IBillingCreateDtoExclude = "status" | "netBillingAmount";
@@ -18,6 +21,7 @@ export interface IBillingCreateDtoV2 extends IBillingCreateDto {
 
 export interface IBillingUpdateDto extends IEntityUpdateDto<IBillingEntity> {
   action: BillingActionEnum;
+  lineItems: IBillingLineItemUpdateDto;
 }
 
 export interface IBillingEntityFilterDto
