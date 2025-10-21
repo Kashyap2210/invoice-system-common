@@ -1,3 +1,4 @@
+import { BillingActionEnum } from "../enums/billing.action.enum";
 import {
   IEntityCreateDto,
   IEntityFilterData,
@@ -15,7 +16,9 @@ export interface IBillingCreateDtoV2 extends IBillingCreateDto {
   lineItems: IBillingLineItemCreateDto[];
 }
 
-export interface IBillingUpdateDto extends IEntityUpdateDto<IBillingEntity> {}
+export interface IBillingUpdateDto extends IEntityUpdateDto<IBillingEntity> {
+  action: BillingActionEnum;
+}
 
 export interface IBillingEntityFilterDto
   extends IEntityFilterData<IBillingEntity> {}
