@@ -21,7 +21,7 @@ export interface IBillingCreateDtoV2 extends IBillingCreateDto {
 
 export interface IBillingUpdateDto extends IEntityUpdateDto<IBillingEntity> {
   action: BillingActionEnum;
-  lineItems: IBillingLineItemUpdateDto;
+  lineItems?: IBillingLineItemUpdateDto[];
 }
 
 export interface IBillingEntityFilterDto
