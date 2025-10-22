@@ -9,7 +9,7 @@ export interface IBillingLineItemCreateDto
     IEntityCreateDto<IBillingLineItemEntity>,
     IBillingLineItemCreateDtoExclude
   > {
-  clientId: number;
+  // clientId: number;
 }
 
 export interface IBillingLineItemUpdateDto
