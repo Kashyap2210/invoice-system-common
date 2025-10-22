@@ -14,7 +14,7 @@ export interface IBillingLineItemCreateDto
 
 export interface IBillingLineItemUpdateDto
   extends IEntityUpdateDto<IBillingLineItemEntity> {
-  id: number;
+  // id: number;
   action: BillingLineItemsActionEnum;
 }
 
