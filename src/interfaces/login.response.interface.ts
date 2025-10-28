@@ -1,6 +1,8 @@
+import { IOrganizationEntity } from "./organization.entity.interface";
 import { IUserEntity } from "./user.entity.interface";
 
 export interface ILoginResponse {
-  currentUser: IUserEntity;
-  accessToken: string;
+  currentUser?: IUserEntity;
+  accessToken?: string; //<-- optional in case organization is nto approved
+  organizationDetails?: IOrganizationEntity;
 }
