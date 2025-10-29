@@ -5,17 +5,14 @@ import {
 } from "../helpers/generics";
 import { IUserEntity } from "./user.entity.interface";
 
-export type IUserDtoExclude = "organizationId";
 export type IUserDtoInclude = "aadharFile" | "panFile";
 
-export interface IUserCreateDto
-  extends Omit<IEntityCreateDto<IUserEntity>, IUserDtoExclude> {
+export interface IUserCreateDto extends IEntityCreateDto<IUserEntity> {
   aadharFile?: any;
   panFile?: any;
 }
 
-export interface IUserUpdateDto
-  extends Omit<IEntityUpdateDto<IUserEntity>, IUserDtoExclude> {
+export interface IUserUpdateDto extends IEntityUpdateDto<IUserEntity> {
   aadharFile?: any;
   panFile?: any;
 }
