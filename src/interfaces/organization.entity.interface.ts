@@ -19,4 +19,5 @@ export interface IOrganizationEntity extends IAuditColumnEntity {
   accountNumber: string;
   ifscCode: string;
   gstNumber?: string;
+  tempPassword?: string | null;
 }
