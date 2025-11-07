@@ -46,3 +46,4 @@ export * from "./helpers/audit-column.entity.interface";
 export * from "./helpers/generics";
 
 export * from "./enums/toaster-messages.enum";
+export * from "./enums/entity-list.enum";
