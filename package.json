@@ -22,6 +22,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc",
     "full-publish": "npm run build && npm version patch && git push --follow-tags && npm publish",
+     "publish:beta": "npm version prerelease --preid=beta && npm publish --tag beta",
     "link": "npm run build && npm link"
   },
   "devDependencies": {
