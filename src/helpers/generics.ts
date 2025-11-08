@@ -33,8 +33,6 @@ export type EntityType<T extends EntityList> = T extends EntityList.CATEGORY
   ? IUserEntity
   : T extends EntityList.BILLING
   ? IBillingEntity
-  : T extends EntityList.INVOICE_SEQUENCE
-  ? IInvoiceSequenceEntity
   : T extends EntityList.BILLING_LINE_ITEM
   ? IBillingLineItemEntity
   : never;
