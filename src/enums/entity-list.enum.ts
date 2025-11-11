@@ -7,4 +7,5 @@ export enum EntityList {
   USER = "user",
   BILLING = "billing",
   BILLING_LINE_ITEM = "billing_line_item",
+  INVOICE_SEQUENCE_ENTITY = "invoice_sequence_entity",
 }
