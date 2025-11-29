@@ -30,7 +30,7 @@ export class DateUtils {
     );
 
     const diff = (e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24);
-    return diff;
+    return diff + 1;
   }
 
   formatDateDDMMYYYY(dateString: string): string {
