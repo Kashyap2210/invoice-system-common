@@ -1,12 +1,23 @@
-import { IOrganizationEntity } from './organization.entity.interface';
-import { OrganizationActionEnum } from '../enums/organization.action.enum';
-import { IEntityFilterData } from '../helpers/generics';
+import { EntityList } from "../enums/entity-list.enum";
+import { OrganizationActionEnum } from "../enums/organization.action.enum";
+import {
+  EntityType,
+  IEntityCreateDto,
+  IEntityFilterData,
+  IEntityUpdateDto,
+} from "../helpers/generics";
 
-export interface IOrganizationCreateDto extends Partial<IOrganizationEntity> {}
+export type IOrganizationCreateDtoExclude = "status";
 
-export interface IOrganizationUpdateDto extends Partial<IOrganizationEntity> {
+export interface IOrganizationCreateDto
+  extends IEntityCreateDto<
+    Omit<EntityType<EntityList.ORGANIZATION>, IOrganizationCreateDtoExclude>
+  > {}
+
+export interface IOrganizationUpdateDto
+  extends IEntityUpdateDto<EntityType<EntityList.ORGANIZATION>> {
   action: OrganizationActionEnum;
 }
 
 export interface IOrganizationEntityFilterDto
-  extends IEntityFilterData<IOrganizationEntity> {}
+  extends IEntityFilterData<EntityType<EntityList.ORGANIZATION>> {}
