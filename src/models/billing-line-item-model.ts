@@ -28,11 +28,13 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
     this.quantity = dto.quantity;
 
     this.tenureValue = dto.tenureValue;
-    this.normalizedTenureInDays = dto.normalizedTenureInDays;
+    this.normalizedTenureInDays = this.calculateTenureValue(
+      BillingRateTenureEnum.MONTHLY
+    );
     this.startDate = dto.startDate;
     this.endDate = dto.endDate;
 
-    this.totalAmount = dto.totalAmount ?? 0;
+    this.totalAmount = this.calculateTotalAmount();
     this.description = dto.description;
   }
 
@@ -55,27 +57,29 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
     );
 
     this.totalAmount = numberOfDays * ratePerDay * this.quantity;
-    return this.totalAmount;
+    return getDecimalNoUptoNPlaces(this.totalAmount);
   }
 
   /**
    * Calculates tenureValue based on billing type
    */
-  calculateTenureValue(billingTenureType: BillingRateTenureEnum): void {
+  calculateTenureValue(billingTenureType: BillingRateTenureEnum): number {
     const daysUsed = new DateUtils().getDaysBetween(
       this.startDate,
       this.endDate
     );
 
     if (billingTenureType === BillingRateTenureEnum.MONTHLY) {
-      const daysInMonth = new DateUtils().getDaysInMonthFromYYYYMMDD(
-        this.endDate
-      );
+      // const daysInMonth = new DateUtils().getDaysInMonthFromYYYYMMDD(
+      //   this.endDate
+      // );
 
-      this.normalizedTenureInDays = daysInMonth;
-      this.tenureValue = daysUsed / daysInMonth;
+      this.normalizedTenureInDays = daysUsed;
     }
+
+    return this.normalizedTenureInDays;
   }
+
   /**
    * Returns a clean DTO for API submission
    */
@@ -90,7 +94,7 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
       normalizedTenureInDays: this.normalizedTenureInDays,
       startDate: this.startDate,
       endDate: this.endDate,
-      totalAmount: this.calculateTotalAmount(),
+      totalAmount: this.totalAmount,
       description: this.description,
     };
   }
