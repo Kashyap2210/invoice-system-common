@@ -28,13 +28,11 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
     this.quantity = dto.quantity;
 
     this.tenureValue = dto.tenureValue;
-    this.normalizedTenureInDays = this.calculateTenureValue(
-      BillingRateTenureEnum.MONTHLY
-    );
+    this.normalizedTenureInDays = dto.normalizedTenureInDays;
     this.startDate = dto.startDate;
     this.endDate = dto.endDate;
 
-    this.totalAmount = this.calculateTotalAmount();
+    this.totalAmount = dto.totalAmount;
     this.description = dto.description;
   }
 
@@ -47,17 +45,23 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
       return 0;
     }
 
+    const noOfDaysInMonth = new DateUtils().getDaysInMonthFromYYYYMMDD(
+      this.endDate
+    );
+
     const numberOfDays = new DateUtils().getDaysBetween(
       this.startDate,
       this.endDate
     );
 
     const ratePerDay = getDecimalNoUptoNPlaces(
-      this.rateAmount / this.normalizedTenureInDays
+      this.rateAmount / noOfDaysInMonth
     );
 
-    this.totalAmount = numberOfDays * ratePerDay * this.quantity;
-    return getDecimalNoUptoNPlaces(this.totalAmount);
+    this.totalAmount = getDecimalNoUptoNPlaces(
+      numberOfDays * ratePerDay * this.quantity
+    );
+    return this.totalAmount;
   }
 
   /**
