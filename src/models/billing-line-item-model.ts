@@ -1,77 +1,94 @@
-import { BillingLineItemStatusEnum } from "../enums/billing-line-item-status.enum";
 import { DateUtils } from "../helpers/date.utils";
 import { getDecimalNoUptoNPlaces } from "../helpers/helper.function.utils";
-import { IBillingLineItemEntity } from "../interfaces/billing-line-item.entity.interface";
+import { IBillingLineItemCreateDto } from "../interfaces/billing-line-item.dto.interface";
 
-export class BillingLineItemModel implements IBillingLineItemEntity {
-  // identifiers
-  id: number;
+export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
   billId: number;
   inventoryId: number;
 
-  // rate & quantity
-  rateId?: number;
+  rateId?: number | null;
   rateAmount: number;
   quantity: number;
 
-  // tenure
   tenureValue: number;
   normalizedTenureInDays: number;
   startDate: string;
   endDate: string;
 
-  // amounts
   totalAmount: number;
-
-  // description & status
   description: string;
-  status: BillingLineItemStatusEnum;
 
-  // audit fields (from IAuditColumnEntity)
-  createdOn: Date;
-  updatedOn: Date;
-  createdBy: number;
-  updatedBy: number;
+  constructor(dto: IBillingLineItemCreateDto) {
+    this.billId = dto.billId;
+    this.inventoryId = dto.inventoryId;
 
-  constructor(data: IBillingLineItemEntity) {
-    this.id = data.id;
-    this.billId = data.billId;
-    this.inventoryId = data.inventoryId;
+    this.rateId = dto.rateId ?? null;
+    this.rateAmount = dto.rateAmount ?? 0;
+    this.quantity = dto.quantity;
 
-    this.rateId = data.rateId ?? undefined;
-    this.rateAmount = data.rateAmount;
-    this.quantity = data.quantity;
+    this.tenureValue = dto.tenureValue;
+    this.normalizedTenureInDays = dto.normalizedTenureInDays;
+    this.startDate = dto.startDate;
+    this.endDate = dto.endDate;
 
-    this.tenureValue = data.tenureValue;
-    this.normalizedTenureInDays = data.normalizedTenureInDays;
-    this.startDate = data.startDate;
-    this.endDate = data.endDate;
-
-    this.totalAmount = Number(data.totalAmount);
-
-    this.description = data.description;
-    this.status = data.status;
-
-    // audit
-    this.createdOn = data.createdOn;
-    this.updatedOn = data.updatedOn;
-    this.createdBy = data.createdBy;
-    this.updatedBy = data.updatedBy;
+    this.totalAmount = dto.totalAmount ?? 0;
+    this.description = dto.description;
   }
 
-  getLineItemTotalAmount(): number {
-    // calculate number of days between startDate and endDate
+  /**
+   * Calculates and mutates totalAmount
+   */
+  calculateTotalAmount(): number {
+    if (!this.rateAmount || this.quantity <= 0) {
+      this.totalAmount = 0;
+      return 0;
+    }
+
     const numberOfDays = new DateUtils().getDaysBetween(
       this.startDate,
       this.endDate
     );
 
-    // then find the rate per day
     const ratePerDay = getDecimalNoUptoNPlaces(
       this.rateAmount / this.normalizedTenureInDays
     );
 
-    // then total number of days * rate per day * quantity gives total amount for that item
-    return numberOfDays * ratePerDay * this.quantity;
+    this.totalAmount = numberOfDays * ratePerDay * this.quantity;
+    return this.totalAmount;
+  }
+
+  /**
+   * Calculates tenureValue based on billing type
+   */
+  calculateTenureValue(
+    billingTenureInDays: number,
+    billingTenureType: "DAILY" | "MONTHLY"
+  ): number {
+    if (billingTenureType === "DAILY") {
+      this.tenureValue = billingTenureInDays;
+    } else {
+      this.tenureValue = billingTenureInDays / this.normalizedTenureInDays;
+    }
+
+    return this.tenureValue;
+  }
+
+  /**
+   * Returns a clean DTO for API submission
+   */
+  toCreateDto(): IBillingLineItemCreateDto {
+    return {
+      billId: this.billId,
+      inventoryId: this.inventoryId,
+      rateId: this.rateId,
+      rateAmount: this.rateAmount,
+      quantity: this.quantity,
+      tenureValue: this.tenureValue,
+      normalizedTenureInDays: this.normalizedTenureInDays,
+      startDate: this.startDate,
+      endDate: this.endDate,
+      totalAmount: this.totalAmount,
+      description: this.description,
+    };
   }
 }

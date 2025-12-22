@@ -1,72 +1,75 @@
-import { BillingStatusEnum } from "../enums/billing.status.enum";
-import { EntityList } from "../enums/entity-list.enum";
 import { BillingRateTenureEnum } from "../enums/tenure.enum";
-import { EntityType } from "../helpers/generics";
 import { getDecimalNoUptoNPlaces } from "../helpers/helper.function.utils";
-import { BillingLineItemModel } from "./billing-line-item-model";
+import { IBillingCreateDtoV2 } from "../interfaces/billing.dto.interface";
+import { BillingLineItemCreateModel } from "./billing-line-item-model";
 
-export class BillingModel implements EntityType<EntityList.BILLING> {
-  // identifiers
-  id: number;
-  organizationId: number;
-  clientId: number;
-  referenceClientId: number;
-
-  // billing period
+export class BillingCreateModel implements IBillingCreateDtoV2 {
   startDate: string;
   endDate: string;
-  billingRateTenure: BillingRateTenureEnum;
+  clientId: number;
+  organizationId: number;
+  referenceClientId: number;
 
-  // invoice details
+  billingRateTenure: BillingRateTenureEnum;
   invoiceNo: string;
   invoiceUrl: string | null;
 
-  // amounts
-  totalAmount: number;
   discount: number;
-  netBillingAmount: number;
+  totalAmount: number;
 
-  // bank / tax details
-  accountNumber?: string;
-  ifscCode?: string;
-  gstNumber?: string;
+  lineItems: BillingLineItemCreateModel[];
 
-  // status
-  status: BillingStatusEnum;
+  constructor(dto: IBillingCreateDtoV2) {
+    this.startDate = dto.startDate;
+    this.endDate = dto.endDate;
+    this.clientId = dto.clientId;
+    this.organizationId = dto.organizationId;
+    this.referenceClientId = dto.referenceClientId;
 
-  // audit fields (from IAuditColumnEntity)
-  createdOn: Date;
-  updatedOn: Date;
-  createdBy: number;
-  updatedBy: number;
+    this.billingRateTenure = dto.billingRateTenure;
+    this.invoiceNo = dto.invoiceNo;
+    this.invoiceUrl = dto.invoiceUrl;
 
-  constructor(data: EntityType<EntityList.BILLING>) {
-    this.id = data.id;
-    this.organizationId = data.organizationId;
-    this.clientId = data.clientId;
-    this.referenceClientId = data.referenceClientId ?? undefined;
+    this.discount = dto.discount ?? 0;
+    this.totalAmount = dto.totalAmount ?? 0;
 
-    this.startDate = data.startDate;
-    this.endDate = data.endDate;
-    this.billingRateTenure = data.billingRateTenure;
+    this.lineItems = dto.lineItems.map(
+      (li) => new BillingLineItemCreateModel(li)
+    );
+  }
 
-    this.invoiceNo = data.invoiceNo;
-    this.invoiceUrl = data.invoiceUrl;
+  calculateBillingTotalAmount(): void {
+    let total = 0;
 
-    this.totalAmount = Number(data.totalAmount);
-    this.discount = data.discount;
-    this.netBillingAmount = Number(data.netBillingAmount);
+    for (const item of this.lineItems) {
+      total += item.calculateTotalAmount();
+    }
 
-    this.accountNumber = data.accountNumber ?? undefined;
-    this.ifscCode = data.ifscCode ?? undefined;
-    this.gstNumber = data.gstNumber ?? undefined;
+    this.totalAmount = getDecimalNoUptoNPlaces(total);
+  }
 
-    this.status = data.status;
+  calculateNetAmount(): number {
+    if (!this.discount) return this.totalAmount;
 
-    this.createdOn = data.createdOn;
-    this.updatedOn = data.updatedOn;
-    this.createdBy = data.createdBy;
-    this.updatedBy = data.updatedBy;
+    return getDecimalNoUptoNPlaces(
+      this.totalAmount - (this.totalAmount * this.discount) / 100
+    );
+  }
+
+  toCreateDto(): IBillingCreateDtoV2 {
+    return {
+      startDate: this.startDate,
+      endDate: this.endDate,
+      clientId: this.clientId,
+      organizationId: this.organizationId,
+      referenceClientId: this.referenceClientId,
+      billingRateTenure: this.billingRateTenure,
+      invoiceNo: this.invoiceNo,
+      invoiceUrl: this.invoiceUrl,
+      discount: this.discount,
+      totalAmount: this.totalAmount,
+      lineItems: this.lineItems.map((li) => li.toCreateDto()),
+    };
   }
 
   getBillingStartDate(): string {
@@ -78,12 +81,12 @@ export class BillingModel implements EntityType<EntityList.BILLING> {
   }
 
   static getBillingTotalAmountFromLineItems(
-    lineItems: BillingLineItemModel[]
+    lineItems: BillingLineItemCreateModel[]
   ): number {
     let totalAmount = 0;
 
     for (const item of lineItems) {
-      totalAmount += item.getLineItemTotalAmount();
+      totalAmount += item.calculateTotalAmount();
     }
 
     return getDecimalNoUptoNPlaces(totalAmount);
