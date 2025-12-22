@@ -62,13 +62,13 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
    */
   calculateTenureValue(
     billingTenureInDays: number,
-    billingTenureType: "DAILY" | "MONTHLY"
+    billingTenureType: "MONTHLY"
   ): number {
-    if (billingTenureType === "DAILY") {
-      this.tenureValue = billingTenureInDays;
-    } else {
-      this.tenureValue = billingTenureInDays / this.normalizedTenureInDays;
-    }
+    const noOfDaysForLineItem = new DateUtils().getDaysBetween(
+      this.startDate,
+      this.endDate
+    );
+    this.tenureValue = this.normalizedTenureInDays = noOfDaysForLineItem;
 
     return this.tenureValue;
   }
