@@ -1,3 +1,4 @@
+import { BillingRateTenureEnum } from "../enums/tenure.enum";
 import { DateUtils } from "../helpers/date.utils";
 import { getDecimalNoUptoNPlaces } from "../helpers/helper.function.utils";
 import { IBillingLineItemCreateDto } from "../interfaces/billing-line-item.dto.interface";
@@ -60,19 +61,21 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
   /**
    * Calculates tenureValue based on billing type
    */
-  calculateTenureValue(
-    billingTenureInDays: number,
-    billingTenureType: "MONTHLY"
-  ): number {
-    const noOfDaysForLineItem = new DateUtils().getDaysBetween(
+  calculateTenureValue(billingTenureType: BillingRateTenureEnum): void {
+    const daysUsed = new DateUtils().getDaysBetween(
       this.startDate,
       this.endDate
     );
-    this.tenureValue = this.normalizedTenureInDays = noOfDaysForLineItem;
 
-    return this.tenureValue;
+    if (billingTenureType === BillingRateTenureEnum.MONTHLY) {
+      const daysInMonth = new DateUtils().getDaysInMonthFromYYYYMMDD(
+        this.endDate
+      );
+
+      this.normalizedTenureInDays = daysInMonth;
+      this.tenureValue = daysUsed / daysInMonth;
+    }
   }
-
   /**
    * Returns a clean DTO for API submission
    */
