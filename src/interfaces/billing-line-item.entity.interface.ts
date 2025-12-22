@@ -8,7 +8,7 @@ export interface IBillingLineItemEntity extends IAuditColumnEntity {
   inventoryId: number;
   description: string;
   rateId?: number | null;
-  rateAmount?: number | null;
+  rateAmount: number;
   quantity: number;
   tenureValue: number;
   normalizedTenureInDays: number;

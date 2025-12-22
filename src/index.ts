@@ -48,3 +48,6 @@ export * from "./helpers/generics";
 export * from "./helpers/helper.function.utils";
 
 export * from "./enums/entity-list.enum";
+
+export * from "./models/billing-line-item-model";
+export * from "./models/billing.model";
