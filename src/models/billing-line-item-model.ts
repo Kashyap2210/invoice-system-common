@@ -87,7 +87,7 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
       normalizedTenureInDays: this.normalizedTenureInDays,
       startDate: this.startDate,
       endDate: this.endDate,
-      totalAmount: this.totalAmount,
+      totalAmount: this.calculateTotalAmount(),
       description: this.description,
     };
   }
