@@ -51,3 +51,4 @@ export * from "./enums/entity-list.enum";
 
 export * from "./models/billing-line-item-model";
 export * from "./models/billing.model";
+export * from "./models/billing-line-item-entity-model";
