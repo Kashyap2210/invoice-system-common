@@ -22,8 +22,14 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc",
     "full-publish": "npm run build && npm version patch && git push --follow-tags && npm publish",
-    "publish:beta": "npm run build && npm version prerelease --preid=beta && npm publish --tag beta && git push --follow-tags",
-    "link": "npm run build && npm link"
+    "postpublish": "bash scripts/wait-for-npm.sh",
+    "major-publish": "npm run build && npm version major && npm publish",
+    "minor-publish": "npm run build && npm version minor && npm publish",
+    "publish:beta": "npm run build && npm version prerelease --preid=beta && git push --follow-tags && npm publish --tag beta",
+    "publish:beta:install": "bash scripts/publish-beta-install.sh",
+    "link": "npm run build && npm link",
+    "preversion": "npm run build",
+    "postversion": "git push --follow-tags"
   },
   "devDependencies": {
     "typescript": "^5.8.3"
