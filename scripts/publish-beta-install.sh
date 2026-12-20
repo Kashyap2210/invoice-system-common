@@ -16,8 +16,8 @@ set -euo pipefail
 # CONFIG — paths relative to common/ (the directory this script lives in)
 # ---------------------------------------------------------------------------
 COMMON_PACKAGE_NAME="invoice-system-common"
-FRONTEND_DIR="../invoice-system-ui"
-BACKEND_DIR="../invoice-system-harsh-furnitures"
+FRONTEND_DIR="../frontend"
+BACKEND_DIR="../backend"
 # MOBILE_DIR="../mob"
 
 # ---------------------------------------------------------------------------
@@ -36,7 +36,7 @@ require_clean_git() {
 # ---------------------------------------------------------------------------
 # Preflight
 # ---------------------------------------------------------------------------
-for dir in "$FRONTEND_DIR" "$BACKEND_DIR" "$MOBILE_DIR"; do
+for dir in "$FRONTEND_DIR" "$BACKEND_DIR"; do
   [[ -d "$dir" ]] || fail "Directory not found: $dir (check CONFIG paths at top of script)"
 done
 

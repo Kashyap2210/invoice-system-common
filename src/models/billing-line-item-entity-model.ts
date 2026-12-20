@@ -37,6 +37,14 @@ export class BillingLineItemEntityModel implements IBillingLineItemEntity {
     this.endDate = new DateUtils().formatDateYYYYMMDD(entity.endDate);
   }
 
+  private getDaysUsed(): number {
+    if (!/^\d{8}$/.test(this.startDate) || !/^\d{8}$/.test(this.endDate)) {
+      return 0;
+    }
+
+    return new DateUtils().getDaysBetween(this.startDate, this.endDate);
+  }
+
   /**
    * Recomputes what the total amount SHOULD be and validates it
    * against the persisted totalAmount.
@@ -61,20 +69,28 @@ export class BillingLineItemEntityModel implements IBillingLineItemEntity {
       };
     }
 
-    const daysUsed = new DateUtils().getDaysBetween(
-      this.startDate,
-      this.endDate
-    );
+    let expectedTotal = 0;
 
-    const perDayRate = BillingLineItemEntityModel.calculatePerDayRateAmount({
-      rateAmount: this.rateAmount,
-      billingRateTenure,
-      endDate: this.endDate,
-    });
-
-    const expectedTotal = getDecimalNoUptoNPlaces(
-      perDayRate * daysUsed * this.quantity
-    );
+    if (billingRateTenure === BillingRateTenureEnum.HOURLY) {
+      expectedTotal = getDecimalNoUptoNPlaces(
+        this.rateAmount * (this.tenureValue ?? 0) * this.quantity
+      );
+    } else if (billingRateTenure === BillingRateTenureEnum.DAILY) {
+      const daysUsed = this.getDaysUsed();
+      expectedTotal = getDecimalNoUptoNPlaces(this.rateAmount * daysUsed * this.quantity);
+    } else {
+      const daysUsed = this.getDaysUsed();
+      if (daysUsed && /^\d{8}$/.test(this.endDate)) {
+        const perDayRate = BillingLineItemEntityModel.calculatePerDayRateAmount({
+          rateAmount: this.rateAmount,
+          billingRateTenure,
+          endDate: this.endDate,
+        });
+        expectedTotal = getDecimalNoUptoNPlaces(
+          perDayRate * daysUsed * this.quantity
+        );
+      }
+    }
 
     const actualTotal = getDecimalNoUptoNPlaces(this.totalAmount);
     const difference = getDecimalNoUptoNPlaces(actualTotal - expectedTotal);
@@ -106,9 +122,11 @@ export class BillingLineItemEntityModel implements IBillingLineItemEntity {
 
       case BillingRateTenureEnum.MONTHLY: {
         const daysInMonth = new DateUtils().getDaysInMonthFromYYYYMMDD(endDate);
-
         return getDecimalNoUptoNPlaces(rateAmount / daysInMonth);
       }
+
+      case BillingRateTenureEnum.HOURLY:
+        return 0;
 
       default:
         throw new Error(`Unsupported billing tenure: ${billingRateTenure}`);
