@@ -1,6 +1,7 @@
-import { BillingRateTenureEnum } from "../enums/tenure.enum";
 import { BillingLineItemStatusEnum } from "../enums/billing-line-item-status.enum";
+import { BillingRateTenureEnum } from "../enums/tenure.enum";
 import { DateUtils } from "../helpers/date.utils";
+import type { Nullable } from "../helpers/generics";
 import { getDecimalNoUptoNPlaces } from "../helpers/helper.function.utils";
 import { IBillingLineItemEntity } from "../interfaces/billing-line-item.entity.interface";
 
@@ -10,7 +11,7 @@ export class BillingLineItemEntityModel implements IBillingLineItemEntity {
   inventoryId: number = 0;
   description: string = "";
 
-  rateId?: number | null;
+  rateId?: Nullable<number>;
   rateAmount: number = 0;
   quantity: number = 0;
 
@@ -53,7 +54,7 @@ export class BillingLineItemEntityModel implements IBillingLineItemEntity {
    */
   validateTotalAmount(
     billingRateTenure: BillingRateTenureEnum,
-    tolerance = 0.01
+    tolerance = 0.01,
   ): {
     isValid: boolean;
     expectedTotal: number;
@@ -73,21 +74,25 @@ export class BillingLineItemEntityModel implements IBillingLineItemEntity {
 
     if (billingRateTenure === BillingRateTenureEnum.HOURLY) {
       expectedTotal = getDecimalNoUptoNPlaces(
-        this.rateAmount * (this.tenureValue ?? 0) * this.quantity
+        this.rateAmount * (this.tenureValue ?? 0) * this.quantity,
       );
     } else if (billingRateTenure === BillingRateTenureEnum.DAILY) {
       const daysUsed = this.getDaysUsed();
-      expectedTotal = getDecimalNoUptoNPlaces(this.rateAmount * daysUsed * this.quantity);
+      expectedTotal = getDecimalNoUptoNPlaces(
+        this.rateAmount * daysUsed * this.quantity,
+      );
     } else {
       const daysUsed = this.getDaysUsed();
       if (daysUsed && /^\d{8}$/.test(this.endDate)) {
-        const perDayRate = BillingLineItemEntityModel.calculatePerDayRateAmount({
-          rateAmount: this.rateAmount,
-          billingRateTenure,
-          endDate: this.endDate,
-        });
+        const perDayRate = BillingLineItemEntityModel.calculatePerDayRateAmount(
+          {
+            rateAmount: this.rateAmount,
+            billingRateTenure,
+            endDate: this.endDate,
+          },
+        );
         expectedTotal = getDecimalNoUptoNPlaces(
-          perDayRate * daysUsed * this.quantity
+          perDayRate * daysUsed * this.quantity,
         );
       }
     }

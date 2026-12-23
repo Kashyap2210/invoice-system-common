@@ -1,5 +1,6 @@
 import { BillingRateTenureEnum } from "../enums/tenure.enum";
 import { DateUtils } from "../helpers/date.utils";
+import type { Nullable } from "../helpers/generics";
 import { getDecimalNoUptoNPlaces } from "../helpers/helper.function.utils";
 import { IBillingLineItemCreateDto } from "../interfaces/billing-line-item.dto.interface";
 
@@ -7,7 +8,7 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
   billId: number;
   inventoryId: number;
 
-  rateId?: number | null;
+  rateId?: Nullable<number>;
   rateAmount: number;
   quantity: number;
 
@@ -52,7 +53,7 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
 
     if (billingTenureType === BillingRateTenureEnum.HOURLY) {
       this.totalAmount = getDecimalNoUptoNPlaces(
-        this.rateAmount * (this.tenureValue ?? 0) * this.quantity
+        this.rateAmount * (this.tenureValue ?? 0) * this.quantity,
       );
       return this.totalAmount;
     }
@@ -60,7 +61,7 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
     if (billingTenureType === BillingRateTenureEnum.DAILY) {
       const numberOfDays = this.getDaysUsed();
       this.totalAmount = getDecimalNoUptoNPlaces(
-        this.rateAmount * numberOfDays * this.quantity
+        this.rateAmount * numberOfDays * this.quantity,
       );
       return this.totalAmount;
     }
@@ -72,13 +73,13 @@ export class BillingLineItemCreateModel implements IBillingLineItemCreateDto {
     }
 
     const noOfDaysInMonth = new DateUtils().getDaysInMonthFromYYYYMMDD(
-      this.endDate
+      this.endDate,
     );
     const ratePerDay = getDecimalNoUptoNPlaces(
-      this.rateAmount / noOfDaysInMonth
+      this.rateAmount / noOfDaysInMonth,
     );
     this.totalAmount = getDecimalNoUptoNPlaces(
-      numberOfDays * ratePerDay * this.quantity
+      numberOfDays * ratePerDay * this.quantity,
     );
     return this.totalAmount;
   }
