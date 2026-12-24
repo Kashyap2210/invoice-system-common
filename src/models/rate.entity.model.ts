@@ -8,6 +8,7 @@ import { IRateEntity } from "../interfaces/rate.entity.interface";
 import { BaseEntityModel } from "./base.entity.model";
 import type { InventoryModel } from "./inventory.entity.model";
 import type { OrganizationModel } from "./organization.entity.model";
+import type { UserModel } from "./user.entity.model";
 
 export class RateModel extends BaseEntityModel implements IRateEntity {
   id: number = 0;
@@ -25,6 +26,8 @@ export class RateModel extends BaseEntityModel implements IRateEntity {
 
   inventory?: InventoryModel;
   organization?: OrganizationModel;
+  createdByUser?: UserModel;
+  updatedByUser?: UserModel;
 
   protected constructor() {
     super();
@@ -46,6 +49,15 @@ export class RateModel extends BaseEntityModel implements IRateEntity {
       ],
       searchProperty: "id",
       entity: EntityList.ORGANIZATION,
+    },
+    [EntityList.USER]: {
+      relationType: RelationType.ONE,
+      mappingProperties: [
+        { sourceProperty: "createdBy", targetProperty: "createdByUser" },
+        { sourceProperty: "updatedBy", targetProperty: "updatedByUser" },
+      ],
+      searchProperty: "id",
+      entity: EntityList.USER,
     },
   };
 

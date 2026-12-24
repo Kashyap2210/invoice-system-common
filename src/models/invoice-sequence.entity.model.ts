@@ -7,6 +7,7 @@ import {
 import { IInvoiceSequenceEntity } from "../interfaces/invoice-sequence.entity.interface";
 import { BaseEntityModel } from "./base.entity.model";
 import type { BillingModel } from "./billing.entity.model";
+import type { UserModel } from "./user.entity.model";
 
 export class InvoiceSequenceModel
   extends BaseEntityModel
@@ -22,6 +23,8 @@ export class InvoiceSequenceModel
   updatedBy: number = 0;
 
   billing?: BillingModel;
+  createdByUser?: UserModel;
+  updatedByUser?: UserModel;
 
   protected constructor() {
     super();
@@ -35,6 +38,15 @@ export class InvoiceSequenceModel
       ],
       searchProperty: "id",
       entity: EntityList.BILLING,
+    },
+    [EntityList.USER]: {
+      relationType: RelationType.ONE,
+      mappingProperties: [
+        { sourceProperty: "createdBy", targetProperty: "createdByUser" },
+        { sourceProperty: "updatedBy", targetProperty: "updatedByUser" },
+      ],
+      searchProperty: "id",
+      entity: EntityList.USER,
     },
   };
 

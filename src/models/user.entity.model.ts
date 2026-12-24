@@ -38,6 +38,8 @@ export class UserModel extends BaseEntityModel implements IUserEntity {
   updatedBy: number = 0;
 
   organization?: OrganizationModel;
+  createdByUser?: UserModel;
+  updatedByUser?: UserModel;
 
   protected constructor() {
     super();
@@ -51,6 +53,15 @@ export class UserModel extends BaseEntityModel implements IUserEntity {
       ],
       searchProperty: "id",
       entity: EntityList.ORGANIZATION,
+    },
+    [EntityList.USER]: {
+      relationType: RelationType.ONE,
+      mappingProperties: [
+        { sourceProperty: "createdBy", targetProperty: "createdByUser" },
+        { sourceProperty: "updatedBy", targetProperty: "updatedByUser" },
+      ],
+      searchProperty: "id",
+      entity: EntityList.USER,
     },
   };
 

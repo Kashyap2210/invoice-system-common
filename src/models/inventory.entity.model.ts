@@ -7,6 +7,7 @@ import { IInventoryEntity } from "../interfaces/inventory.entity.interface";
 import { BaseEntityModel } from "./base.entity.model";
 import type { CategoryModel } from "./category.entity.model";
 import type { OrganizationModel } from "./organization.entity.model";
+import type { UserModel } from "./user.entity.model";
 
 export class InventoryModel
   extends BaseEntityModel
@@ -25,6 +26,8 @@ export class InventoryModel
 
   category?: CategoryModel;
   organization?: OrganizationModel;
+  createdByUser?: UserModel;
+  updatedByUser?: UserModel;
 
   protected constructor() {
     super();
@@ -46,6 +49,15 @@ export class InventoryModel
       ],
       searchProperty: "id",
       entity: EntityList.ORGANIZATION,
+    },
+    [EntityList.USER]: {
+      relationType: RelationType.ONE,
+      mappingProperties: [
+        { sourceProperty: "createdBy", targetProperty: "createdByUser" },
+        { sourceProperty: "updatedBy", targetProperty: "updatedByUser" },
+      ],
+      searchProperty: "id",
+      entity: EntityList.USER,
     },
   };
 

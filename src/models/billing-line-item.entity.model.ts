@@ -10,6 +10,7 @@ import { BaseEntityModel } from "./base.entity.model";
 import type { BillingModel } from "./billing.entity.model";
 import type { InventoryModel } from "./inventory.entity.model";
 import type { RateModel } from "./rate.entity.model";
+import type { UserModel } from "./user.entity.model";
 
 export class BillingLineItemModel
   extends BaseEntityModel
@@ -37,6 +38,8 @@ export class BillingLineItemModel
   billing?: BillingModel;
   inventory?: InventoryModel;
   rate?: RateModel;
+  createdByUser?: UserModel;
+  updatedByUser?: UserModel;
 
   protected constructor() {
     super();
@@ -64,6 +67,15 @@ export class BillingLineItemModel
       mappingProperties: [{ sourceProperty: "rateId", targetProperty: "rate" }],
       searchProperty: "id",
       entity: EntityList.RATE,
+    },
+    [EntityList.USER]: {
+      relationType: RelationType.ONE,
+      mappingProperties: [
+        { sourceProperty: "createdBy", targetProperty: "createdByUser" },
+        { sourceProperty: "updatedBy", targetProperty: "updatedByUser" },
+      ],
+      searchProperty: "id",
+      entity: EntityList.USER,
     },
   };
 

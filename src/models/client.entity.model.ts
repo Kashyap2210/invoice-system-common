@@ -7,6 +7,7 @@ import { IClientEntity } from "../interfaces/client.entity.interface";
 import { BaseEntityModel } from "./base.entity.model";
 import type { BillingModel } from "./billing.entity.model";
 import type { OrganizationModel } from "./organization.entity.model";
+import type { UserModel } from "./user.entity.model";
 
 export class ClientModel extends BaseEntityModel implements IClientEntity {
   id: number = 0;
@@ -29,6 +30,8 @@ export class ClientModel extends BaseEntityModel implements IClientEntity {
 
   organization?: OrganizationModel;
   billings?: BillingModel[];
+  createdByUser?: UserModel;
+  updatedByUser?: UserModel;
 
   protected constructor() {
     super();
@@ -48,6 +51,15 @@ export class ClientModel extends BaseEntityModel implements IClientEntity {
       mappingProperties: [{ sourceProperty: "id", targetProperty: "billings" }],
       searchProperty: "clientId",
       entity: EntityList.BILLING,
+    },
+    [EntityList.USER]: {
+      relationType: RelationType.ONE,
+      mappingProperties: [
+        { sourceProperty: "createdBy", targetProperty: "createdByUser" },
+        { sourceProperty: "updatedBy", targetProperty: "updatedByUser" },
+      ],
+      searchProperty: "id",
+      entity: EntityList.USER,
     },
   };
 

@@ -6,6 +6,7 @@ import {
 import { ICategoryEntity } from "../interfaces/category.entity.interface";
 import { BaseEntityModel } from "./base.entity.model";
 import type { OrganizationModel } from "./organization.entity.model";
+import type { UserModel } from "./user.entity.model";
 
 export class CategoryModel extends BaseEntityModel implements ICategoryEntity {
   id: number = 0;
@@ -19,6 +20,8 @@ export class CategoryModel extends BaseEntityModel implements ICategoryEntity {
   updatedBy: number = 0;
 
   organization?: OrganizationModel;
+  createdByUser?: UserModel;
+  updatedByUser?: UserModel;
 
   protected constructor() {
     super();
@@ -32,6 +35,15 @@ export class CategoryModel extends BaseEntityModel implements ICategoryEntity {
       ],
       searchProperty: "id",
       entity: EntityList.ORGANIZATION,
+    },
+    [EntityList.USER]: {
+      relationType: RelationType.ONE,
+      mappingProperties: [
+        { sourceProperty: "createdBy", targetProperty: "createdByUser" },
+        { sourceProperty: "updatedBy", targetProperty: "updatedByUser" },
+      ],
+      searchProperty: "id",
+      entity: EntityList.USER,
     },
   };
 

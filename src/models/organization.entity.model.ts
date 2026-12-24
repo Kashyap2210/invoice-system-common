@@ -1,8 +1,13 @@
+import { EntityList } from "../enums/entity-list.enum";
 import { OrganizationStatusEnum } from "../enums/organization.status.enum";
 import { Nullable } from "../helpers/generics";
-import { IModelRelationConfigMap } from "../helpers/relation-config.utils";
+import {
+  IModelRelationConfigMap,
+  RelationType,
+} from "../helpers/relation-config.utils";
 import { IOrganizationEntity } from "../interfaces/organization.entity.interface";
 import { BaseEntityModel } from "./base.entity.model";
+import type { UserModel } from "./user.entity.model";
 
 export class OrganizationModel
   extends BaseEntityModel
@@ -24,6 +29,8 @@ export class OrganizationModel
   ifscCode: string = "";
   gstNumber?: string;
   tempPassword?: Nullable<string>;
+  createdByUser?: UserModel;
+  updatedByUser?: UserModel;
 
   createdOn: Date = new Date();
   updatedOn: Date = new Date();
@@ -34,7 +41,17 @@ export class OrganizationModel
     super();
   }
 
-  static relations: IModelRelationConfigMap = {};
+  static relations: IModelRelationConfigMap = {
+    [EntityList.USER]: {
+      relationType: RelationType.ONE,
+      mappingProperties: [
+        { sourceProperty: "createdBy", targetProperty: "createdByUser" },
+        { sourceProperty: "updatedBy", targetProperty: "updatedByUser" },
+      ],
+      searchProperty: "id",
+      entity: EntityList.USER,
+    },
+  };
 
   static populateFromEntity(entity: IOrganizationEntity): OrganizationModel {
     return Object.assign(new OrganizationModel(), entity);
