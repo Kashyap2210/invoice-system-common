@@ -1,5 +1,6 @@
 import { BillingRateTenureEnum } from "../enums/tenure.enum";
 import { DateUtils } from "../helpers/date.utils";
+import type { Nullable } from "../helpers/generics";
 import { getDecimalNoUptoNPlaces } from "../helpers/helper.function.utils";
 import { IBillingCreateDtoV2 } from "../interfaces/billing.dto.interface";
 import { BillingLineItemCreateModel } from "./billing-line-item-model";
@@ -13,7 +14,7 @@ export class BillingCreateModel implements IBillingCreateDtoV2 {
 
   billingRateTenure: BillingRateTenureEnum;
   invoiceNo: string;
-  invoiceUrl: string | null;
+  invoiceUrl: Nullable<string>;
 
   discount: number;
   totalAmount: number;
@@ -35,7 +36,7 @@ export class BillingCreateModel implements IBillingCreateDtoV2 {
     this.totalAmount = dto.totalAmount ?? 0;
 
     this.lineItems = dto.lineItems.map(
-      (li) => new BillingLineItemCreateModel(li)
+      (li) => new BillingLineItemCreateModel(li),
     );
   }
 
@@ -54,7 +55,7 @@ export class BillingCreateModel implements IBillingCreateDtoV2 {
     if (!this.discount) return this.totalAmount;
 
     return getDecimalNoUptoNPlaces(
-      this.totalAmount - (this.totalAmount * this.discount) / 100
+      this.totalAmount - (this.totalAmount * this.discount) / 100,
     );
   }
 
@@ -84,7 +85,7 @@ export class BillingCreateModel implements IBillingCreateDtoV2 {
 
   getNetBillingAmountAfterDiscount(): number {
     return getDecimalNoUptoNPlaces(
-      this.totalAmount - (this.totalAmount * this.discount) / 100
+      this.totalAmount - (this.totalAmount * this.discount) / 100,
     );
   }
 }

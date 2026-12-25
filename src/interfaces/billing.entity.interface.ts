@@ -1,6 +1,7 @@
 import { BillingStatusEnum } from "../enums/billing.status.enum";
 import { BillingRateTenureEnum } from "../enums/tenure.enum";
 import { IAuditColumnEntity } from "../helpers/audit-column.entity.interface";
+import type { Nullable } from "../helpers/generics";
 
 export interface IBillingEntity extends IAuditColumnEntity {
   id: number;
@@ -10,7 +11,7 @@ export interface IBillingEntity extends IAuditColumnEntity {
   billingRateTenure: BillingRateTenureEnum;
   organizationId: number;
   invoiceNo: string;
-  invoiceUrl: string | null;
+  invoiceUrl: Nullable<string>;
   referenceClientId: number;
   totalAmount: number;
   discount: number;

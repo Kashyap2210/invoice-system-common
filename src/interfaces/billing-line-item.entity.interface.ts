@@ -1,5 +1,6 @@
 import { BillingLineItemStatusEnum } from "../enums/billing-line-item-status.enum";
 import { IAuditColumnEntity } from "../helpers/audit-column.entity.interface";
+import type { Nullable } from "../helpers/generics";
 
 export interface IBillingLineItemEntity extends IAuditColumnEntity {
   id: number;
@@ -7,7 +8,7 @@ export interface IBillingLineItemEntity extends IAuditColumnEntity {
   // clientId: number;
   inventoryId: number;
   description: string;
-  rateId?: number | null;
+  rateId?: Nullable<number>;
   rateAmount: number;
   quantity: number;
   tenureValue: number;
