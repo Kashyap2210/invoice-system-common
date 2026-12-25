@@ -60,4 +60,31 @@ export abstract class BaseEntityModel {
 
     return this;
   }
+
+  /**
+   * Returns a plain entity object with all hydrated relation properties
+   * stripped out, using the model's `static relations` config as the source
+   * of truth. Safe to send in create/update DTOs or TypeORM updates.
+   */
+  toEntity<T extends object = EntityType<EntityList>>(): T {
+    const relations = (this.constructor as typeof BaseEntityModel).relations;
+    const relationKeys = new Set<string>();
+
+    for (const relationKey of Object.keys(relations) as EntityList[]) {
+      const config = relations[relationKey];
+      if (!config) continue;
+      for (const { targetProperty } of config.mappingProperties) {
+        relationKeys.add(targetProperty);
+      }
+    }
+
+    const entity: Record<string, unknown> = {};
+    for (const key of Object.keys(this)) {
+      if (!relationKeys.has(key)) {
+        entity[key] = (this as unknown as Record<string, unknown>)[key];
+      }
+    }
+
+    return entity as T;
+  }
 }
