@@ -23,7 +23,7 @@ import { EntityType, ISearchV2Response } from "./generics";
 export class EntityFilterDataHelper {
   entityModelsMap: EntityListEntityModelMap = {} as EntityListEntityModelMap;
 
-  constructor(private readonly searchResponse: ISearchV2Response) {
+  constructor(public searchResponse: ISearchV2Response) {
     this.entityModelsMap = this.populateEntityModelsMap();
   }
 
@@ -114,6 +114,22 @@ export class EntityFilterDataHelper {
     savedEntity: EntityType<T>,
   ): EntityModelType<T> {
     const populateFn = entityListEntityModelMap[entityName];
+
+    // Keep the raw response bucket in sync so relation hydration (including
+    // populateRelationsFor) sees newly created/updated entities too.
+    const rawBucket = (this.searchResponse[entityName] ??
+      []) as EntityType<T>[];
+    const savedId = (savedEntity as { id?: number }).id;
+    const rawIndex = rawBucket.findIndex(
+      (entity) => (entity as { id?: number }).id === savedId,
+    );
+    if (rawIndex >= 0) {
+      rawBucket[rawIndex] = savedEntity;
+    } else {
+      rawBucket.push(savedEntity);
+    }
+    (this.searchResponse as Record<string, unknown>)[entityName] = rawBucket;
+
     const model = (populateFn as (e: EntityType<T>) => EntityModelType<T>)(
       savedEntity,
     );
@@ -123,6 +139,33 @@ export class EntityFilterDataHelper {
       new Set<string>(),
     );
 
+    const models = (this.entityModelsMap[entityName] ??
+      []) as EntityModelType<T>[];
+    const modelIndex = models.findIndex(
+      (existing) => (existing as { id?: number }).id === savedId,
+    );
+    if (modelIndex >= 0) {
+      models[modelIndex] = model;
+    } else {
+      models.push(model);
+    }
+    (this.entityModelsMap as Record<string, unknown>)[entityName] = models;
+
     return model;
+  }
+
+  removeEntities<T extends EntityList>(
+    entityName: T,
+    predicate: (entity: EntityType<T>) => boolean,
+  ): void {
+    const rawBucket = (this.searchResponse[entityName] ??
+      []) as EntityType<T>[];
+    (this.searchResponse as Record<string, unknown>)[entityName] =
+      rawBucket.filter((entity) => !predicate(entity));
+
+    const models = (this.entityModelsMap[entityName] ??
+      []) as EntityModelType<T>[];
+    (this.entityModelsMap as Record<string, unknown>)[entityName] =
+      models.filter((model) => !predicate(model as unknown as EntityType<T>));
   }
 }
